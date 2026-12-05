@@ -4,8 +4,8 @@ use anyhow::{Result, bail};
 use bibby::Bibby;
 use bibby::images::{
     AnalyzeRequest, CompareRequest, ErrorCorrection, Fit, FlipDirection, GenerateQrCodeRequest,
-    IconsRequest, ImageFormat, Operation, PrepareRequest, RemoveBackgroundRequest,
-    TransformRequest, VectorCurves, VectorStyle, VectorizeRequest,
+    IconsRequest, ImageFormat, Operation, PrepareRequest, TransformRequest, VectorCurves,
+    VectorStyle, VectorizeRequest,
 };
 use clap::{Subcommand, ValueEnum};
 
@@ -168,20 +168,6 @@ pub enum ImagesCommand {
         /// Flatten transparency onto a hex background color (`#rrggbb`).
         #[arg(long)]
         bg: Option<String>,
-    },
-    /// Remove the background from an image (paid plans only).
-    RemoveBg {
-        /// Local file path or `http(s)://` URL.
-        input: String,
-        /// Output file path.
-        #[arg(short, long)]
-        out: PathBuf,
-        /// Optional replacement background hex color.
-        #[arg(long)]
-        bg: Option<String>,
-        /// Output format (`png`, `webp`, or `jpeg`).
-        #[arg(long, value_enum)]
-        format: Option<FormatArg>,
     },
     /// Trace a raster image into an SVG vector.
     Vectorize {
@@ -364,38 +350,6 @@ pub async fn run(client: &Bibby, cmd: ImagesCommand, json: bool) -> Result<()> {
                     res.width,
                     res.height,
                     res.format,
-                    format_bytes(res.size_bytes as i64)
-                );
-            }
-        }
-        ImagesCommand::RemoveBg {
-            input,
-            out,
-            bg,
-            format,
-        } => {
-            let mut req = RemoveBackgroundRequest::new(load_image_source(&input)?);
-            if let Some(hex) = bg {
-                req = req.background(hex);
-            }
-            if let Some(f) = format {
-                req = req.format(f.into());
-            }
-            let res = client.images().remove_background(&req).await?;
-            write_bytes(&out, &res.decode_bytes()?)?;
-            if json {
-                print_json(&serde_json::json!({
-                    "path": out.display().to_string(),
-                    "width": res.width,
-                    "height": res.height,
-                    "size_bytes": res.size_bytes,
-                }))?;
-            } else {
-                println!(
-                    "Wrote {} ({}x{}, {})",
-                    out.display(),
-                    res.width,
-                    res.height,
                     format_bytes(res.size_bytes as i64)
                 );
             }

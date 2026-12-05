@@ -1,6 +1,6 @@
 [package]
 name = "bytebury-cli"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 authors = ["Bytebury LLC. <bytebury@gmail.com>"]
@@ -22,7 +22,7 @@ path = "src/bin/bb.rs"
 
 [dependencies]
 anyhow = "1"
-bibby = "0.1"
+bibby = "0.2"
 clap = { version = "4", features = ["derive", "env"] }
 clap_complete = "4"
 dirs = "6"

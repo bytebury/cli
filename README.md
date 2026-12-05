@@ -48,7 +48,6 @@ bb geo correct 203.0.113.42 --country US --region US-CT
 ```sh
 bb img info photo.jpg
 bb img transform photo.jpg -o thumb.webp --width 400 --height 400 --fit cover --format webp
-bb img remove-bg portrait.png -o cutout.png
 bb img vectorize logo.png -o logo.svg --style poster
 bb img analyze hero.jpg --colors 6
 bb img icons logo.png --out-dir ./public

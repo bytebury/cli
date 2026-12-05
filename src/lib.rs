@@ -57,7 +57,7 @@ enum Command {
         #[command(subcommand)]
         cmd: GeoCommand,
     },
-    /// Bytebury Images — resize, transform, background removal, vectorize, analyze, icons, QR codes.
+    /// Bytebury Images — resize, transform, vectorize, analyze, icons, QR codes.
     #[command(visible_alias = "img")]
     Images {
         #[command(subcommand)]
