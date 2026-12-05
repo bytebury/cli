@@ -1,5 +1,6 @@
 # Bytebury CLI (`bytebury` / `bb`)
 
+[![Crates.io](https://img.shields.io/crates/v/bytebury-cli.svg)](https://crates.io/crates/bytebury-cli)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The official command-line interface for [Bytebury](https://bytebury.com), built on top of the [`bibby`](https://crates.io/crates/bibby) Rust SDK.
@@ -8,10 +9,8 @@ Installing `bytebury-cli` provides both **`bytebury`** and its short alias **`bb
 
 ## Installation
 
-From crates.io (once published) or directly from GitHub:
-
 ```sh
-cargo install --git https://github.com/bytebury/cli
+cargo install bytebury-cli
 ```
 
 ## Authentication
